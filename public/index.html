@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Tallinjen – tal och hopp på tallinjen, matematik åk 1–3</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Tallinjen i matematik åk 1–3: ställ Kotten på rätt tal, hoppa framåt och bakåt och hoppa i tiotalssteg. Frågan läses upp.">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="startskarm">
+  <div class="startinre">
+    <div id="startkotte" aria-hidden="true"></div>
+    <h1>Tallinjen</h1>
+    <p class="starttext">Kotten ska ut på tallinjen. Tryck på linjen där hon ska stå, eller flytta henne ett steg i taget med knapparna. Nivå 1 handlar om att hitta ett tal, nivå 2 om att hoppa framåt och bakåt, nivå 3 om att hoppa i tiotalssteg. Rätt svar ger en stjärna, fel kostar inget: försök igen, och efter två försök pulserar rätt streck.</p>
+    <button id="spela" class="play" type="button">Spela</button>
+    <p class="starttext liten">Åk 1–3, matematik. En runda tar ungefär fem minuter.</p>
+    <div class="larare">
+      <h2>För dig som är vuxen</h2>
+      <p><strong>Lgr22, matematik åk 1–3:</strong> ”Naturliga tal och deras egenskaper samt hur talen delas upp och används för att ange antal och ordning.” (MA.1-3.1.1)</p>
+      <p>Appen tränar tallinjens idé: att talen har en plats i en ordning, att ett steg åt höger är ett mer och ett steg åt vänster ett mindre, och att tio små steg är ett tiotalssteg. Nivå 1 placerar ett givet tal på linjen 0–10, nivå 2 räknar addition och subtraktion som hopp på linjen 0–20, nivå 3 hoppar i tiotalssteg på linjen 0–100. Frågan skrivs <em>och</em> läses upp, så appen fungerar med ljudet avstängt.</p>
+      <p>Kunskapskravet är citerat ordagrant ur Skolverket, Lgr22. Inga konton, ingen reklam, inga länkar ut, inga uppgifter om barn.</p>
+    </div>
+  </div>
+</div>
+
+<header id="hud" hidden>
+  <button id="nivaKnapp" type="button" aria-label="Byt nivå">Nivå 1</button>
+  <span class="stjarna" aria-hidden="true">★</span><span id="stjarnText" aria-label="stjärnor i denna nivå">0</span>
+  <span id="prickar" aria-hidden="true"></span>
+  <button id="ljud" type="button" aria-label="Stäng av ljudet" aria-pressed="true">🔊</button>
+</header>
+
+<main id="spel" hidden>
+  <p id="fragText" aria-live="polite"></p>
+  <div id="linje" aria-label="Tallinjen">
+    <canvas id="duk"></canvas>
+    <div id="kotte" aria-hidden="true"></div>
+  </div>
+  <p id="svarText" aria-live="polite"></p>
+  <div id="knapprad">
+    <button id="minus" type="button" aria-label="Ett steg bakåt">−</button>
+    <button id="kolla" type="button">Kolla</button>
+    <button id="plus" type="button" aria-label="Ett steg framåt">+</button>
+  </div>
+  <div id="nastarad">
+    <button id="nasta" type="button" hidden>Nästa</button>
+  </div>
+</main>
+
+<div id="ruta" hidden>
+  <div class="ruteinre">
+    <div id="rutaKotte" aria-hidden="true"></div>
+    <p id="rutaText"></p>
+    <div id="rutaSiffra"></div>
+    <button id="rutaKnapp" type="button" aria-label="Nästa nivå">▶</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</body>
+</html>
