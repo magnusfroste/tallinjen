@@ -208,8 +208,8 @@ function kolla() {
     setTimeout(function () {
       $('#kotte').className = '';
       $('#kotte').innerHTML = kotten('glad');
-    }, 600);
-    setTimeout(nasta, 650);
+    }, 1100);
+    setTimeout(nasta, 1500);
     return;
   }
 
